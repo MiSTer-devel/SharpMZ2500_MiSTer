@@ -73,11 +73,11 @@ localparam CONF_STR =
 	"-;",
 	"-,Needs games/SharpMZ2500/boot.rom (IPL + kanji);",
 	"-;",
-	"S0,D88,Drive 1;",
-	"S1,D88,Drive 2;",
+	"S0,D88HDM,Drive 1;",
+	"S1,D88HDM,Drive 2;",
 `ifdef MZ_FOUR_DRIVES
-	"S2,D88,Drive 3;",
-	"S3,D88,Drive 4;",
+	"S2,D88HDM,Drive 3;",
+	"S3,D88HDM,Drive 4;",
 `endif
 	"-;",
 	"F1,MZT,Load tape;",
@@ -85,6 +85,7 @@ localparam CONF_STR =
 	"-;",
 	"O[1],Lines (reset),400 (24 kHz),200 (15 kHz);",
 	"O[3:2],Boot mode (reset),MZ-2500,MZ-2000,MZ-80B;",
+	"-,  MZ-2000 disks (CP/M, TF-DOS): MZ-2000;",
 	"O[7],Keyboard,Japanese (positional),US (symbols);",
 	"O[8],Model (reset),MZ-2500,MZ-2520;",
 	"-;",

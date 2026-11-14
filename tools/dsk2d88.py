@@ -9,8 +9,8 @@ error: A0h). DSK has no density, so every sector is MFM. The MZ-80B disks in the
 sectors of 256 bytes per track plus a 17th sector marked as a data CRC error; it is kept, as CSP keeps it.
 
 The bytes are copied as they are (D88 holds the media bytes; the MZ's inverted data bus is the controller's business).
-The two MZ-80B disks have no IPL boot record: they are data disks for Disk BASIC SB-6510/6610, loaded from tape
-(mz80b_cass); with the games disk in drive 1, SB-6510 starts its menu.
+Both MZ-80B disks boot in MZ-80B (or MZ-2000) mode: sb6510tk loads Disk BASIC SB-6510 and lists its directory, as
+in BubiZ; the games disk starts its menu, also with SB-6510 loaded from tape (mz80b_cass) first.
 """
 import struct, sys
 

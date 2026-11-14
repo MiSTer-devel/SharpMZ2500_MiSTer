@@ -3,6 +3,17 @@
 Copy the newest `releases/SharpMZ2500_<date>.rbf` to `/media/fat/_Computer/` on the MiSTer SD card (setup, ROMs and
 disks: [README](README.md#getting-started)). Newest first.
 
+## 20261113
+
+- Drives 1-2 also take raw `.hdm` images (640 KB: 80 tracks x 2 sides x 16 sectors x 256 bytes), such as MAME's Sharp
+  Personal CP/M and COBOL disks, which MAME itself can't load. `tools/hdm2d88.py` converts them to D88 for other
+  emulators.
+- OSD: a line under **Boot mode** says that MZ-2000 disks (CP/M, TF-DOS) need MZ-2000 mode. They carry the same boot
+  record as MZ-2500 disks, so in MZ-2500 mode the IPL shows their name and stops, as on the real machine; MZ-2500
+  disks likewise stop at "IPL is loading" in MZ-2000 mode.
+- Checked on hardware: Sharp CP/M from the raw `.hdm` boots to its VCCP screen, TF-DOS boots in MZ-2000 mode, and the
+  14-title regression matches 20261104.
+
 ## 20261104 (first release)
 
 - MZ-2500 and MZ-2520 models; 400- and 200-line modes (OSD **Lines**, applied at reset); MZ-2500, MZ-2000 and MZ-80B

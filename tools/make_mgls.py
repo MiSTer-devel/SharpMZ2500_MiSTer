@@ -22,7 +22,7 @@ def mgl(name, files):
     print(name)
 
 
-disks = sorted(f for f in os.listdir(os.path.join(games, 'disks')) if f.lower().endswith('.d88'))
+disks = sorted(f for f in os.listdir(os.path.join(games, 'disks')) if f.lower().endswith(('.d88', '.hdm')))
 for d in disks:
     stem = d[:-4]
     if stem.endswith('_User'):

@@ -27,10 +27,14 @@ shares the floppy and tape RTL.
    (checks the CRCs; leave out or pass `''` for ones you don't have). The short version (IPL and kanji only, 320 KB)
    can be made by hand: `cat ipl.rom ipl.rom kanji.rom > boot.rom` (Windows: `copy /b ipl.rom + ipl.rom + kanji.rom
    boot.rom`; the second 32 KB is the MZ-2520 IPL slot). Missing optional ROMs read FFh, as in the emulators.
-3. **Disks** (`.d88`): Drive 1 and Drive 2 in the OSD, then reset (OSD Reset). The IPL boots drive 1. Writes go back
+3. **Disks** (`.d88`, or raw `.hdm` 640 KB 2DD dumps such as MAME's Sharp CP/M and COBOL): Drive 1 and Drive 2 in
+   the OSD, then reset (OSD Reset). The IPL boots drive 1. Set Boot mode to match the disk first: MZ-2000 / MZ-80B
+   disks (MAME `mz2000_flop`, `mz80b_flop`: CP/M 2.2, TF-DOS, C-DOS, Lilas, Art Magic) stop at the IPL in MZ-2500
+   mode ("loading error", or the system name and nothing more), and MZ-2500 disks stop at "IPL is loading" in
+   MZ-2000 mode, as on the real machine. Writes go back
    to the image. Games that ask for a user or data disk (Ys III, Moon Child, ...) want one in the other drive: make a
    blank formatted one with `tools/blank_d88.py user.d88`. MAME's `.dsk` and `.mfi` images: convert with
-   `tools/dsk2d88.py` / `tools/mfm2d88.py`.
+   `tools/dsk2d88.py` / `tools/mfm2d88.py` (`tools/hdm2d88.py` makes a D88 from a raw `.hdm` for other emulators).
 4. **Tapes** (`.mzt`, MZ-2000 / MZ-80B software): set Boot mode to MZ-2000 or MZ-80B, Load tape, reset, press C at
    the IPL menu. Tapes play at real speed (BASIC takes a few minutes). WAV recordings: `tools/wav2mzt.py`.
 5. **RAM images** (MAME `mz2000_snap` `.bin`): Load RAM image starts them at once in MZ-2000 mode, whatever the Boot
@@ -45,7 +49,7 @@ each file.
 
 | Item | |
 |---|---|
-| Drive 1, Drive 2 | D88 images |
+| Drive 1, Drive 2 | D88 images, or raw 640 KB `.hdm` (80 x 2 x 16 x 256) |
 | Load tape / Load RAM image | MZT tape for the data recorder / mz2000_snap image, run at once |
 | Lines (reset) | 400 (24 kHz monitor, the default) or 200 (15 kHz): the machine's front switch. Takes effect at the next Reset, since games read it when they start |
 | Boot mode | MZ-2500, MZ-2000 or MZ-80B: the mode switch, read at reset |
@@ -71,8 +75,10 @@ second opinion, on the MAME software lists:
   Sangokushi, Nobunaga no Yabou, Triton, Xevious, Ys III (with saving) and more; the Hoshikuzu-bako / Dust Box disk
   magazine (all issues).
 - **MZ-2000 / MZ-2200 tapes**: all MAME `mz2000_cass` / `mz2200_cass` tapes load, except Jelda and Jelda 2 (bad dumps).
-  `mz2000_snap`: all 14 images run. `mz2000_flop`: the C-DOS disks boot.
-- **MZ-80B**: SB-5510/5520 BASIC, Disk BASIC SB-6510/6610/6511 and Vosque from tape, the games disk.
+  `mz2000_snap`: all 14 images run. `mz2000_flop`: CP/M 2.2, TF-DOS, the C-DOS disks, Lilas and Art Magic boot
+  (Boot mode MZ-2000).
+- **MZ-80B**: SB-5510/5520 BASIC, Disk BASIC SB-6510/6610/6511 and Vosque from tape, the games disk, the SB-6510
+  Technik disk (boots Disk BASIC by itself).
 - Same as in the emulators: F-2 Grand Prix (bad dump: Disk Error), SP-5025 BASIC (never finishes loading), Brave
   (blank after RETURN), Sound Gal (asks for its master disk), Laydock (menus and saved players work, then it waits at
   "SCENE 01").
